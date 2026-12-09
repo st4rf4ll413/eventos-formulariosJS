@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratório Prático • Aula 24: Eventos e Formulários - SENAI MG</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- CABEÇALHO -->
+    <header class="app-header">
+      <div class="header-tag">SENAI MG • CURSO TÉCNICO EM PROGRAMAÇÃO PARA INTERNET</div>
+      <h1>Aula 24 • Eventos e Manipulação de Formulários</h1>
+      <p class="subtitle">Prática ativa em 4 blocos: <code>addEventListener</code>, <code>click</code>, <code>input</code>, <code>submit</code> e <code>preventDefault()</code>.</p>
+    </header>
+
+    <!-- BLOCO 1 E BLOCO 2 -->
+    <section class="grid-2">
+      <!-- Bloco 1: Eventos de Clique -->
+      <article class="card-base">
+        <span class="card-label">Bloco 1 • Evento click</span>
+        <h2>👍 Contador de Curtidas</h2>
+        <p class="card-desc">Cada clique no botão abaixo deve incrementar o contador em tela:</p>
+        <div class="interacao-row">
+          <button id="btn-curtir" class="btn-primary" type="button">Curtir Publicação</button>
+          <span class="contador-box">Curtidas: <strong id="contador-curtidas">0</strong></span>
+        </div>
+        <hr class="divisor">
+        <button id="btn-saudacao" class="btn-secondary" type="button">Mostrar Aviso</button>
+        <p id="texto-aviso" class="texto-feedback"></p>
+      </article>
+
+      <!-- Bloco 2: Eventos de Digitação (input) -->
+      <article class="card-base">
+        <span class="card-label">Bloco 2 • Evento input &amp; event.target.value</span>
+        <h2>⌨️ Prévia em Tempo Real</h2>
+        <p class="card-desc">Digite uma bio curta abaixo e veja a prévia e o contador atualizarem ao vivo:</p>
+        <input id="campo-bio" class="input-field" type="text" placeholder="Digite sua frase aqui..." maxlength="80">
+        <div class="preview-box">
+          <p class="preview-label">Prévia ao vivo:</p>
+          <p id="preview-bio" class="preview-texto">Nada digitado ainda...</p>
+          <p class="contador-chars">Caracteres digitados: <strong id="contador-caracteres">0</strong></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- BLOCO 3 E BLOCO 4: FORMULÁRIO DE INSCRIÇÃO -->
+    <section class="card-base">
+      <span class="card-label">Blocos 3 e 4 • Evento submit, preventDefault() &amp; Validação</span>
+      <h2>📝 Inscrição no Workshop Front-End</h2>
+      <p class="card-desc">Intercepte o envio do formulário sem recarregar a página, valide os campos e exiba o retorno abaixo:</p>
+
+      <form id="form-inscricao" class="form-layout" novalidate>
+        <div class="form-group">
+          <label for="input-nome">Nome completo</label>
+          <input id="input-nome" class="input-field" type="text" placeholder="Ex: Ana Paula Souza">
+        </div>
+
+        <div class="form-group">
+          <label for="input-email">E-mail</label>
+          <input id="input-email" class="input-field" type="email" placeholder="Ex: ana@senai.br">
+        </div>
+
+        <button type="submit" class="btn-submit">Confirmar Inscrição</button>
+      </form>
+
+      <div id="mensagem-formulario" class="mensagem-status"></div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="app-footer">
+      <p>Desenvolvimento Front-End • Aula 24 (03/12/2026) • Eventos e Manipulação de Formulários</p>
+      <p class="muted">SENAI Minas Gerais • Curso Técnico em Programação para Internet</p>
+    </footer>
+
+  </div>
+</body>
+</html>

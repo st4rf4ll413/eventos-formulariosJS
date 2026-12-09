@@ -1,0 +1,269 @@
+/* ==========================================================================
+   LABORATÓRIO PRÁTICO • AULA 24: EVENTOS E FORMULÁRIOS
+   SENAI MG • Curso Técnico em Programação para Internet
+   ========================================================================== */
+
+:root {
+  --bg-dark: #0a0f1d;
+  --bg-card: #111827;
+  --bg-card-alt: #1a2234;
+  --border: #243048;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --cyan: #38bdf8;
+  --blue: #2563eb;
+  --green: #22c55e;
+  --red: #ef4444;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  min-height: 100vh;
+  padding: 36px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.app-header {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.75) 0%, rgba(15, 23, 42, 0.95) 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px 32px;
+  text-align: center;
+}
+
+.header-tag {
+  display: inline-block;
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  margin-bottom: 10px;
+}
+
+.app-header h1 { font-size: 25px; margin-bottom: 8px; }
+.subtitle { color: var(--text-muted); font-size: 13.5px; }
+
+code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+.card-base {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--cyan);
+}
+
+.card-base h2 { font-size: 18px; }
+.card-desc { font-size: 13px; color: var(--text-muted); }
+
+/* BOTÕES & INTERAÇÕES */
+.interacao-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-primary, .btn-secondary, .btn-submit {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-primary:hover, .btn-secondary:hover, .btn-submit:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background: var(--bg-card-alt);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  width: fit-content;
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #ffffff;
+  align-self: flex-start;
+  padding: 11px 22px;
+}
+
+.contador-box {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.contador-box strong { color: var(--cyan); font-size: 15px; }
+
+.divisor {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 6px 0;
+}
+
+.texto-feedback {
+  font-size: 13px;
+  color: var(--green);
+  min-height: 20px;
+}
+
+/* INPUTS & PREVIEW */
+.input-field {
+  width: 100%;
+  background: #070b14;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  outline: none;
+}
+
+.input-field:focus {
+  border-color: var(--cyan);
+}
+
+.preview-box {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.preview-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; font-weight: 700; }
+.preview-texto { font-size: 14px; color: #ffffff; word-break: break-word; }
+.contador-chars { font-size: 12px; color: var(--text-muted); }
+.contador-chars strong { color: var(--cyan); }
+
+/* FORMULÁRIO */
+.form-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+@media (max-width: 768px) {
+  .form-layout { grid-template-columns: 1fr; }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.mensagem-status {
+  margin-top: 8px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 44px;
+  background: var(--bg-card-alt);
+  border: 1px dashed var(--border);
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+}
+
+.mensagem-status:empty::before {
+  content: 'Aguardando envio do formulário...';
+  font-style: italic;
+  font-weight: 400;
+}
+
+.msg-sucesso {
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  color: #86efac;
+}
+
+.msg-erro {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+
+.app-footer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.app-footer .muted { color: var(--text-dim); font-size: 11px; margin-top: 4px; }
