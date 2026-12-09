@@ -72,6 +72,7 @@ campoBio.addEventListener('input', () => {
   }
   contadorCaracteres.textContent = bioTexto.length;
 })
+
 /* ==========================================================================
    BLOCO 3: INTERCEPTANDO FORMULÁRIOS (submit & event.preventDefault)
    ==========================================================================
@@ -90,9 +91,27 @@ campoBio.addEventListener('input', () => {
 
 // Escreva o código do Bloco 3 abaixo (você vai evoluí-lo no Bloco 4):
 
+// 3.1 & 3.2 / 4.:
+const form = document.querySelector('#form-inscricao');
+const inputNome = document.querySelector('#input-nome');
+const inputEmail = document.querySelector('#input-email');
+const mensagemForm = document.querySelector('#mensagem-formulario')
 
-
-
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const nome = inputNome.value.trim();
+  const email = inputEmail.value.trim();
+  if (nome === '' || !email.includes('@')) {
+    mensagemForm.textContent = 'Nome ou E-mail inválido!';
+    mensagemForm.classList.remove('msg-sucesso');
+    mensagemForm.classList.add('msg-erro');
+    return; 
+  }
+  mensagemForm.classList.remove('msg-erro');
+  mensagemForm.classList.add('msg-sucesso');
+  mensagemForm.textContent = `Inscrição confirmada para ${nome} (${email})!`
+  form.reset();
+});
 
 /* ==========================================================================
    BLOCO 4: VALIDAÇÃO DE CAMPOS & LIMPEZA DO FORMULÁRIO
